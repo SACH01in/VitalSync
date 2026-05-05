@@ -3,6 +3,7 @@ const app = express();
 require('dotenv').config();
 const connectToDB = require('./utils/connectToDB');
 const cookiesParser = require('cookie-parser');
+const cors = require('cors');
 const { sendMail } = require('./services/mail.service');
 
 const authRoute = require('./routes/auth.route')
@@ -12,7 +13,10 @@ connectToDB();
 
 app.use(express.json());
 app.use(cookiesParser());
-
+app.use(cors({
+    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    credentials: true
+}));
 app.use(express.urlencoded({ extended: true }));
 
 
