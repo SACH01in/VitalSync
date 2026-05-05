@@ -123,6 +123,21 @@ const getEmailTemplate = (type, data) => {
       `;
       break;
 
+    case "NEW_PASSWORD":
+      subject = "Reset Password Request | VitalSync Official";
+      previewText = "Reset your password and login with fresh credentials.";
+      content = `
+        <div style="text-align: center;">
+          <div style="font-size: 50px; margin-bottom: 20px;">✨</div>
+          <h2 style="font-size: 26px; color: #0f172a; margin-bottom: 10px;">Reset Your Password</h2>
+          <p style="color: #64748b;">You have requested to reset your password. Please click the button below to proceed.</p>
+          <a href="${data.url}" style="display: inline-block; background-color: ${PRIMARY_COLOR}; color: #ffffff; text-decoration: none; padding: 16px 40px; border-radius: 12px; text-align: center; font-weight: 700; margin-top: 20px;">Reset Password</a>
+            <p style="color: #64748b; font-size: 12px; margin-top: 20px;">If you didn't request this, please ignore this email. Your account is still secure.</p>
+          <p style="font-size: 15px; color: #64748b;">Start using your AI-driven diagnostic chat right away.</p>
+          <a href="${data.url}" style="display: inline-block; background-color: ${ACCENT_COLOR}; color: #ffffff; text-decoration: none; padding: 16px 40px; border-radius: 12px; text-align: center; font-weight: 700; margin-top: 20px;">Launch Dashboard</a>
+        </div>
+      `;
+      break;
     case "SUBSCRIPTION_SUCCESS":
       subject = "Welcome to VitalSync Premium! 🎉";
       previewText = "You now have full access to AI Diagnostics.";
